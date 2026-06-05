@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="PokeDex.MAUI.Views.TrainerProfilePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:viewmodels="clr-namespace:PokeDex.MAUI.ViewModels"
+    x:DataType="viewmodels:TrainerProfileViewModel"
+    Title="Trainer Profile">
+
+    <ScrollView Padding="16">
+        <VerticalStackLayout Spacing="20">
+
+            <Border
+                Padding="0"
+                StrokeThickness="2"
+                HeightRequest="220"
+                WidthRequest="220"
+                HorizontalOptions="Center"
+                BackgroundColor="{AppThemeBinding Light=#F0F0F0, Dark=#2A2A2A}">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="110" />
+                </Border.StrokeShape>
+                <Border.Stroke>
+                    <SolidColorBrush Color="{AppThemeBinding Light=#333333, Dark=#7AC74C}" />
+                </Border.Stroke>
+                <Image
+                    Source="{Binding ProfileSpriteUrl}"
+                    Aspect="AspectFill"
+                    Margin="0" />
+            </Border>
+
+            <VerticalStackLayout Spacing="8">
+                <Label Text="Trainer Name" FontSize="18" TextColor="{AppThemeBinding Light=#5c403d, Dark=#c4a6a3}" />
+                <Border Padding="4" StrokeThickness="1"
+                        BackgroundColor="{AppThemeBinding Light=#f3f3f3, Dark=#1f1f1f}">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="8" />
+                    </Border.StrokeShape>
+                    <Entry
+                        Text="{Binding TrainerName}"
+                        Placeholder="Enter your trainer name..."
+                        FontSize="24"
+                        ClearButtonVisibility="WhileEditing" />
+                </Border>
+            </VerticalStackLayout>
+
+            <Border Padding="10" StrokeThickness="1"
+                    BackgroundColor="{AppThemeBinding Light=#f3f3f3, Dark=#1f1f1f}">
+                <Border.StrokeShape><RoundRectangle CornerRadius="10" /></Border.StrokeShape>
+                <HorizontalStackLayout HorizontalOptions="Center" Spacing="6">
+                    <Label Text="Trainer since:" FontSize="16" TextColor="{AppThemeBinding Light=#5c403d, Dark=#c4a6a3}" VerticalTextAlignment="Center" />
+                    <Label Text="{Binding InstallDate}" FontSize="18" FontAttributes="Bold" VerticalTextAlignment="Center" />
+                </HorizontalStackLayout>
+            </Border>
+
+            <Border Padding="10" StrokeThickness="1"
+                    BackgroundColor="{AppThemeBinding Light=#f3f3f3, Dark=#1f1f1f}">
+                <Border.StrokeShape><RoundRectangle CornerRadius="10" /></Border.StrokeShape>
+                <HorizontalStackLayout HorizontalOptions="Center" Spacing="6">
+                    <Label Text="Quiz best streak:" FontSize="16" TextColor="{AppThemeBinding Light=#5c403d, Dark=#c4a6a3}" VerticalTextAlignment="Center" />
+                    <Label Text="{Binding BestStreak}" FontSize="18" FontAttributes="Bold"
+                           TextColor="{AppThemeBinding Light=#EE8130, Dark=#FF9933}" VerticalTextAlignment="Center" />
+                </HorizontalStackLayout>
+            </Border>
+
+            <VerticalStackLayout Spacing="8">
+                <Label Text="Profile Pokémon" FontSize="18" TextColor="{AppThemeBinding Light=#5c403d, Dark=#c4a6a3}" />
+                <Border Padding="4" StrokeThickness="1"
+                        BackgroundColor="{AppThemeBinding Light=#f3f3f3, Dark=#1f1f1f}">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="8" />
+                    </Border.StrokeShape>
+                    <Entry
+                        Text="{Binding PokemonName}"
+                        Placeholder="Enter a Pokémon name..."
+                        FontSize="20"
+                        ReturnType="Done"
+                        ReturnCommand="{Binding SetPokemonCommand}"
+                        ClearButtonVisibility="WhileEditing" />
+                </Border>
+                <ActivityIndicator
+                    IsRunning="{Binding IsBusy}"
+                    IsVisible="{Binding IsBusy}"
+                    HeightRequest="24" />
+                <Label
+                    Text="{Binding ErrorMessage}"
+                    TextColor="{AppThemeBinding Light=#ba1a1a, Dark=#ffb4ab}"
+                    FontSize="15"
+                    IsVisible="{Binding HasError}" />
+
+                    <CollectionView
+                    ItemsSource="{Binding Suggestions}"
+                    SelectionMode="Single"
+                    HeightRequest="220"
+                    Margin="0,4,0,0"
+                    BackgroundColor="{AppThemeBinding Light=White, Dark=#1f1f1f}">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="x:String">
+                            <Border Padding="12,10" StrokeThickness="0"
+                                    BackgroundColor="{AppThemeBinding Light=#f9f9f9, Dark=#252525}"
+                                    Margin="0,1">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:TrainerProfileViewModel}}, Path=SelectSuggestionCommand}"
+                                        CommandParameter="{Binding .}" />
+                                </Border.GestureRecognizers>
+                                <Label Text="{Binding .}" FontSize="16"
+                                       TextColor="{AppThemeBinding Light=#1a1c1c, Dark=#f1f1f1}" />
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

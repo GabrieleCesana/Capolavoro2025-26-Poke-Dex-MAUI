@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ResourceDictionary 
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- Palette Pokédex - Light theme -->
+    <Color x:Key="LightSurface">#f9f9f9</Color>
+    <Color x:Key="LightSurfaceDim">#dadada</Color>
+    <Color x:Key="LightSurfaceContainerLow">#f3f3f3</Color>
+    <Color x:Key="LightSurfaceContainer">#eeeeee</Color>
+    <Color x:Key="LightSurfaceContainerHigh">#e8e8e8</Color>
+    <Color x:Key="LightSurfaceContainerHighest">#e2e2e2</Color>
+    <Color x:Key="LightOnSurface">#1a1c1c</Color>
+    <Color x:Key="LightOnSurfaceVariant">#5c403d</Color>
+    <Color x:Key="LightPrimary">#bd111a</Color>
+    <Color x:Key="LightPrimaryContainer">#e1312f</Color>
+    <Color x:Key="LightSecondary">#5f5e5e</Color>
+    <Color x:Key="LightTertiary">#00647c</Color>
+    <Color x:Key="LightOutline">#906f6b</Color>
+    <Color x:Key="LightOutlineVariant">#e5bdb9</Color>
+
+    <!-- Palette Pokédex - Dark theme -->
+    <Color x:Key="DarkSurface">#1a1c1c</Color>
+    <Color x:Key="DarkSurfaceDim">#1a1c1c</Color>
+    <Color x:Key="DarkSurfaceContainerLow">#1f1f1f</Color>
+    <Color x:Key="DarkSurfaceContainer">#252525</Color>
+    <Color x:Key="DarkSurfaceContainerHigh">#2d2d2d</Color>
+    <Color x:Key="DarkSurfaceContainerHighest">#353535</Color>
+    <Color x:Key="DarkOnSurface">#f1f1f1</Color>
+    <Color x:Key="DarkOnSurfaceVariant">#c4a6a3</Color>
+    <Color x:Key="DarkPrimary">#e1312f</Color>
+    <Color x:Key="DarkPrimaryContainer">#bd111a</Color>
+    <Color x:Key="DarkSecondary">#999898</Color>
+    <Color x:Key="DarkTertiary">#4cc9f0</Color>
+    <Color x:Key="DarkOutline">#906f6b</Color>
+    <Color x:Key="DarkOutlineVariant">#4a3a38</Color>
+
+    <!-- Unified theme-aware aliases for backward compat -->
+    <Color x:Key="White">White</Color>
+    <Color x:Key="Black">Black</Color>
+    <Color x:Key="Gray100">#E1E1E1</Color>
+    <Color x:Key="Gray200">#C8C8C8</Color>
+    <Color x:Key="Gray300">#ACACAC</Color>
+    <Color x:Key="Gray400">#919191</Color>
+    <Color x:Key="Gray500">#6E6E6E</Color>
+    <Color x:Key="Gray600">#404040</Color>
+    <Color x:Key="Gray900">#212121</Color>
+    <Color x:Key="Gray950">#141414</Color>
+
+    <SolidColorBrush x:Key="WhiteBrush" Color="{StaticResource White}"/>
+    <SolidColorBrush x:Key="BlackBrush" Color="{StaticResource Black}"/>
+
+</ResourceDictionary>

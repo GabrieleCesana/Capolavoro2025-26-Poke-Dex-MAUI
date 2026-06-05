@@ -1,0 +1,13 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "stitch": {
+      "type": "remote",
+      "url": "http://127.0.0.1:9020/mcp",
+      "enabled": true,
+      "headers": {
+        "X-Goog-Api-Key": "AQ.Ab8RN6Jt0r_JRFN4d14mhd6idOVIaqm2L4J3Qzx7B78iAGg48A"
+      }
+    }
+  }
+}

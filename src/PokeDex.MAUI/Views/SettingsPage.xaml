@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="PokeDex.MAUI.Views.SettingsPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:viewmodels="clr-namespace:PokeDex.MAUI.ViewModels"
+    x:DataType="viewmodels:SettingsViewModel"
+    Title="Settings">
+
+    <ScrollView Padding="16">
+        <VerticalStackLayout Spacing="24">
+
+            <Border
+                Padding="16"
+                StrokeThickness="1"
+                BackgroundColor="{AppThemeBinding Light=#f3f3f3, Dark=#1f1f1f}">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="12" />
+                </Border.StrokeShape>
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label
+                        Grid.Column="0"
+                        Text="Dark Mode"
+                        FontSize="18"
+                        VerticalTextAlignment="Center" />
+                    <Switch
+                        Grid.Column="1"
+                        IsToggled="{Binding IsDarkMode}"
+                        OnColor="{AppThemeBinding Light=#bd111a, Dark=#e1312f}" />
+                </Grid>
+            </Border>
+
+            <Button
+                Text="Trainer Profile"
+                Command="{Binding OpenProfileCommand}"
+                BackgroundColor="{AppThemeBinding Light=#e8e8e8, Dark=#2d2d2d}"
+                TextColor="{AppThemeBinding Light=#1a1c1c, Dark=#f1f1f1}"
+                FontSize="16"
+                HorizontalOptions="Fill"
+                Margin="0,8,0,0" />
+
+            <Label
+                Text="App Guide"
+                FontSize="22"
+                FontAttributes="Bold" />
+
+            <VerticalStackLayout Spacing="16">
+
+                <Border Padding="14" StrokeThickness="1"
+                        BackgroundColor="{AppThemeBinding Light=#f3f3f3, Dark=#1f1f1f}">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="10" /></Border.StrokeShape>
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Search" FontSize="16" FontAttributes="Bold" />
+                        <Label Text="Use the SearchBar at the top of the PokéDex tab to find Pokémon by name (e.g. 'pikachu') or by Pokédex number (e.g. '25'). You can also use the type filter bar below the SearchBar: tap a type badge (e.g. Fire) to filter by type, tap it again to return to the full Pokédex." FontSize="16" FontFamily="Century Gothic" TextColor="{AppThemeBinding Light=#5c403d, Dark=#c4a6a3}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Padding="14" StrokeThickness="1"
+                        BackgroundColor="{AppThemeBinding Light=#f3f3f3, Dark=#1f1f1f}">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="10" /></Border.StrokeShape>
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Pokémon Detail" FontSize="16" FontAttributes="Bold" />
+                        <Label Text="Tap any Pokémon in the list to open its detail page. You will see artwork, types, weight, height, base stats with a radar chart, type effectiveness (weaknesses and resistances), evolution chain, abilities, and learnable moves." FontSize="16" FontFamily="Century Gothic" TextColor="{AppThemeBinding Light=#5c403d, Dark=#c4a6a3}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Padding="14" StrokeThickness="1"
+                        BackgroundColor="{AppThemeBinding Light=#f3f3f3, Dark=#1f1f1f}">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="10" /></Border.StrokeShape>
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Shiny Pokémon" FontSize="16" FontAttributes="Bold" />
+                        <Label Text="Tap the Pokémon artwork image in the detail page to switch to its shiny (alternate color) version. A sparkle icon (✨) will appear next to the name. Tap again to return to the normal version. The evolution chain also switches to shiny!" FontSize="16" FontFamily="Century Gothic" TextColor="{AppThemeBinding Light=#5c403d, Dark=#c4a6a3}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Padding="14" StrokeThickness="1"
+                        BackgroundColor="{AppThemeBinding Light=#f3f3f3, Dark=#1f1f1f}">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="10" /></Border.StrokeShape>
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Abilities &amp; Moves" FontSize="16" FontAttributes="Bold" />
+                        <Label Text="In the detail page, expand the 'Abilities' and 'Moves' sections to see the Pokémon's passive abilities (with Hidden Ability badge) and learnable moves (with type, power, PP, and description)." FontSize="16" FontFamily="Century Gothic" TextColor="{AppThemeBinding Light=#5c403d, Dark=#c4a6a3}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Padding="14" StrokeThickness="1"
+                        BackgroundColor="{AppThemeBinding Light=#f3f3f3, Dark=#1f1f1f}">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="10" /></Border.StrokeShape>
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Favorites" FontSize="16" FontAttributes="Bold" />
+                        <Label Text="Tap the star icon (☆) next to the types in the detail page to add a Pokémon to your favorites. The star fills (★) when added. Your favorites are saved locally and persist after restarting the app. Swipe left on a favorite to remove it." FontSize="16" FontFamily="Century Gothic" TextColor="{AppThemeBinding Light=#5c403d, Dark=#c4a6a3}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Padding="14" StrokeThickness="1"
+                        BackgroundColor="{AppThemeBinding Light=#f3f3f3, Dark=#1f1f1f}">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="10" /></Border.StrokeShape>
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Team Builder" FontSize="16" FontAttributes="Bold" />
+                        <Label Text="In the Team tab, you can build a team of up to 6 Pokémon. Use the 'Add to Team' button in the detail page to add Pokémon. Swipe left on a team member to remove it. Tap a team member to view its details." FontSize="16" FontFamily="Century Gothic" TextColor="{AppThemeBinding Light=#5c403d, Dark=#c4a6a3}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Padding="14" StrokeThickness="1"
+                        BackgroundColor="{AppThemeBinding Light=#f3f3f3, Dark=#1f1f1f}">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="10" /></Border.StrokeShape>
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Stats &amp; Type Effectiveness" FontSize="16" FontAttributes="Bold" />
+                        <Label Text="The radar chart (prism) visualizes the Pokémon's 6 base stats (HP, ATK, DEF, SPA, SPD, SPE). Below it, 'Weak Against' shows types that deal extra damage, and 'Resistant To' shows types the Pokémon can resist or is immune to." FontSize="16" FontFamily="Century Gothic" TextColor="{AppThemeBinding Light=#5c403d, Dark=#c4a6a3}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Padding="14" StrokeThickness="1"
+                        BackgroundColor="{AppThemeBinding Light=#f3f3f3, Dark=#1f1f1f}">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="10" /></Border.StrokeShape>
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Quiz: Who's That Pokémon?" FontSize="16" FontAttributes="Bold" />
+                        <Label Text="Open the Quiz tab to play the silhouette guessing game. A Pokémon appears as a solid black silhouette on a white background." FontSize="16" FontFamily="Century Gothic" TextColor="{AppThemeBinding Light=#5c403d, Dark=#c4a6a3}" />
+                        <Label Text="You have 3 tries to guess its name. Type your answer and press Enter or tap Guess. A correct guess increases your streak. After 3 wrong guesses or tapping Skip the Pokémon is revealed and a new one appears. The streak resets on skip or failure." FontSize="16" FontFamily="Century Gothic" TextColor="{AppThemeBinding Light=#5c403d, Dark=#c4a6a3}" />
+                    </VerticalStackLayout>
+                </Border>
+
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

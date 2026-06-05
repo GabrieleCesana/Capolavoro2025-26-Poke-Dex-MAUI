@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="PokeDex.MAUI.Views.PokedexPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:viewmodels="clr-namespace:PokeDex.MAUI.ViewModels"
+    xmlns:models="clr-namespace:PokeDex.MAUI.Models"
+    xmlns:converters="clr-namespace:PokeDex.MAUI.Converters"
+    x:DataType="viewmodels:PokedexViewModel"
+    Title="PokéDex">
+
+    <ContentPage.Resources>
+        <converters:TypeColorConverter x:Key="TypeColorConverter" />
+        <converters:InvertBoolConverter x:Key="InvertBool" />
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="Auto,Auto,Auto,Auto,*" Padding="16">
+
+        <SearchBar
+            Grid.Row="0"
+            Placeholder="Search Pokémon by name or number..."
+            Text="{Binding SearchQuery}"
+            SearchCommand="{Binding SearchCommand}"
+            Margin="0,0,0,4" />
+
+        <ScrollView
+            Grid.Row="1"
+            Orientation="Horizontal"
+            HorizontalScrollBarVisibility="Never"
+            Margin="0,0,0,8"
+            IsVisible="{Binding IsTypeFilterActive, Converter={StaticResource InvertBool}}">
+            <HorizontalStackLayout Spacing="6"
+                BindableLayout.ItemsSource="{Binding Types}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="x:String">
+                        <Border Padding="8,3" StrokeThickness="0"
+                                BackgroundColor="{Binding ., Converter={StaticResource TypeColorConverter}}">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="10" />
+                            </Border.StrokeShape>
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:PokedexViewModel}}, Path=FilterByTypeCommand}"
+                                    CommandParameter="{Binding .}" />
+                            </Border.GestureRecognizers>
+                            <Label
+                                Text="{Binding .}"
+                                TextColor="White"
+                                FontSize="12"
+                                FontAttributes="Bold"
+                                TextTransform="Uppercase" />
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </HorizontalStackLayout>
+        </ScrollView>
+
+        <HorizontalStackLayout
+            Grid.Row="1"
+            Spacing="6"
+            Margin="0,0,0,8"
+            IsVisible="{Binding IsTypeFilterActive}">
+            <Border Padding="8,3" StrokeThickness="0"
+                    BackgroundColor="{Binding SelectedTypeFilter, Converter={StaticResource TypeColorConverter}}">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="10" />
+                </Border.StrokeShape>
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer
+                        Command="{Binding FilterByTypeCommand}"
+                        CommandParameter="{Binding SelectedTypeFilter}" />
+                </Border.GestureRecognizers>
+                <Label
+                    Text="{Binding SelectedTypeFilter}"
+                    TextColor="White"
+                    FontSize="12"
+                    FontAttributes="Bold"
+                    TextTransform="Uppercase" />
+            </Border>
+        </HorizontalStackLayout>
+
+        <ActivityIndicator
+            Grid.RowSpan="5"
+            HorizontalOptions="Center"
+            VerticalOptions="Center"
+            IsRunning="{Binding IsBusy}"
+            IsVisible="{Binding IsBusy}" />
+
+        <Label
+            Grid.Row="2"
+            Text="{Binding ErrorMessage}"
+            TextColor="{AppThemeBinding Light=#ba1a1a, Dark=#ffb4ab}"
+            IsVisible="{Binding HasError}"
+            Margin="0,0,0,8" />
+
+        <VerticalStackLayout
+            Grid.Row="3"
+            Grid.RowSpan="2"
+            VerticalOptions="Center"
+            HorizontalOptions="Center"
+            Spacing="12"
+            IsVisible="{Binding IsEmptyState}">
+            <Label
+                FontAttributes="Bold"
+                HorizontalTextAlignment="Center"
+                Text="No Pokémon found." />
+            <Label
+                HorizontalTextAlignment="Center"
+                TextColor="{AppThemeBinding Light=#5c403d, Dark=#c4a6a3}"
+                Text="Check your connection and try again." />
+            <Button
+                Command="{Binding LoadCommand}"
+                Text="Retry"
+                HorizontalOptions="Center" />
+        </VerticalStackLayout>
+
+        <RefreshView
+            Grid.Row="4"
+            Command="{Binding RefreshCommand}"
+            IsRefreshing="{Binding IsRefreshing}"
+            IsVisible="{Binding HasData}">
+
+            <CollectionView
+                ItemsSource="{Binding Pokemon}"
+                RemainingItemsThreshold="5"
+                RemainingItemsThresholdReachedCommand="{Binding LoadMoreCommand}"
+                SelectedItem="{Binding SelectedPokemon}"
+                SelectionMode="Single">
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:PokemonListItem">
+                        <Border
+                            Margin="0,0,0,8"
+                            Padding="12"
+                            StrokeThickness="1"
+                            BackgroundColor="{AppThemeBinding Light=#f3f3f3, Dark=#1f1f1f}">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="8" />
+                            </Border.StrokeShape>
+                            <Grid ColumnDefinitions="64,*,Auto" ColumnSpacing="8">
+                                <Image
+                                    Grid.Column="0"
+                                    Source="{Binding SpriteUrl}"
+                                    WidthRequest="64"
+                                    HeightRequest="64"
+                                    Aspect="AspectFit" />
+                                <VerticalStackLayout
+                                    Grid.Column="1"
+                                    VerticalOptions="Center"
+                                    Spacing="4">
+                                    <Label
+                                        Text="{Binding Name}"
+                                        FontAttributes="Bold"
+                                        TextTransform="Uppercase" />
+                                    <FlexLayout
+                                        Wrap="Wrap"
+                                        AlignItems="Center"
+                                        BindableLayout.ItemsSource="{Binding Types}">
+                                        <BindableLayout.ItemTemplate>
+                                            <DataTemplate x:DataType="x:String">
+                                                <Border
+                                                    Margin="0,0,4,2"
+                                                    Padding="12,3"
+                                                    StrokeThickness="0"
+                                                    BackgroundColor="{Binding ., Converter={StaticResource TypeColorConverter}}">
+                                                    <Border.StrokeShape>
+                                                        <RoundRectangle CornerRadius="8" />
+                                                    </Border.StrokeShape>
+                                                    <Label
+                                                        Text="{Binding .}"
+                                                        TextColor="White"
+                                                        FontSize="11"
+                                                        FontAttributes="Bold"
+                                                        TextTransform="Uppercase"
+                                                        LineBreakMode="NoWrap" />
+                                                </Border>
+                                            </DataTemplate>
+                                        </BindableLayout.ItemTemplate>
+                                    </FlexLayout>
+                                </VerticalStackLayout>
+                                <Label
+                                    Grid.Column="2"
+                                    Text="{Binding Id, StringFormat='#{0:D3}'}"
+                                    VerticalTextAlignment="Center"
+                                    TextColor="{AppThemeBinding Light=#5c403d, Dark=#c4a6a3}"
+                                    FontSize="14" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+
+            </CollectionView>
+        </RefreshView>
+    </Grid>
+
+</ContentPage>

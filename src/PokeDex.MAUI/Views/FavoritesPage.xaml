@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="PokeDex.MAUI.Views.FavoritesPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:viewmodels="clr-namespace:PokeDex.MAUI.ViewModels"
+    xmlns:converters="clr-namespace:PokeDex.MAUI.Converters"
+    x:Name="page"
+    x:DataType="viewmodels:FavoritesViewModel"
+    Title="Favorites">
+
+    <ContentPage.Resources>
+        <converters:TypeColorConverter x:Key="TypeColorConverter" />
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="Auto,*" Padding="16">
+
+        <ActivityIndicator
+            Grid.RowSpan="2"
+            HorizontalOptions="Center"
+            VerticalOptions="Center"
+            IsRunning="{Binding IsBusy}"
+            IsVisible="{Binding IsBusy}" />
+
+        <VerticalStackLayout
+            Grid.RowSpan="2"
+            VerticalOptions="Center"
+            HorizontalOptions="Center"
+            Spacing="12"
+            IsVisible="{Binding IsEmptyState}">
+            <Label
+                FontAttributes="Bold"
+                HorizontalTextAlignment="Center"
+                Text="No favorite Pokémon yet." />
+            <Label
+                HorizontalTextAlignment="Center"
+                TextColor="{AppThemeBinding Light=#5c403d, Dark=#c4a6a3}"
+                Text="Tap the ☆ star on a Pokémon detail to add it here." />
+        </VerticalStackLayout>
+
+        <CollectionView
+            Grid.RowSpan="2"
+            ItemsSource="{Binding Favorites}"
+            IsVisible="{Binding HasData}"
+            SelectionMode="None">
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="viewmodels:FavoritePokemonListItem">
+                    <SwipeView Margin="0,0,0,8">
+                        <SwipeView.RightItems>
+                            <SwipeItems>
+                                <SwipeItem
+                                    Text="Delete"
+                                    BackgroundColor="Red"
+                                    Command="{Binding Source={x:Reference page}, Path=BindingContext.RemoveFavoriteCommand}"
+                                    CommandParameter="{Binding .}" />
+                            </SwipeItems>
+                        </SwipeView.RightItems>
+
+                        <Border
+                            Padding="12"
+                            StrokeThickness="1"
+                            BackgroundColor="{AppThemeBinding Light=#f3f3f3, Dark=#1f1f1f}">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="8" />
+                            </Border.StrokeShape>
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer
+                                    Command="{Binding Source={x:Reference page}, Path=BindingContext.OpenDetailCommand}"
+                                    CommandParameter="{Binding .}" />
+                            </Border.GestureRecognizers>
+                            <Grid ColumnDefinitions="64,*,Auto" ColumnSpacing="12">
+                                <Image
+                                    Grid.Column="0"
+                                    Source="{Binding SpriteUrl}"
+                                    WidthRequest="64"
+                                    HeightRequest="64"
+                                    Aspect="AspectFit" />
+                                <VerticalStackLayout
+                                    Grid.Column="1"
+                                    VerticalOptions="Center"
+                                    Spacing="4">
+                                    <Label
+                                        Text="{Binding Name}"
+                                        FontAttributes="Bold"
+                                        TextTransform="Uppercase" />
+                                    <FlexLayout
+                                        Wrap="Wrap"
+                                        AlignItems="Center"
+                                        BindableLayout.ItemsSource="{Binding Types}">
+                                        <BindableLayout.ItemTemplate>
+                                            <DataTemplate x:DataType="x:String">
+                                                <Border
+                                                    Margin="0,0,4,2"
+                                                    Padding="7,2"
+                                                    StrokeThickness="0"
+                                                    BackgroundColor="{Binding ., Converter={StaticResource TypeColorConverter}}">
+                                                    <Border.StrokeShape>
+                                                        <RoundRectangle CornerRadius="8" />
+                                                    </Border.StrokeShape>
+                                                    <Label
+                                                        Text="{Binding .}"
+                                                        TextColor="White"
+                                                        FontSize="10"
+                                                        FontAttributes="Bold"
+                                                        TextTransform="Uppercase" />
+                                                </Border>
+                                            </DataTemplate>
+                                        </BindableLayout.ItemTemplate>
+                                    </FlexLayout>
+                                </VerticalStackLayout>
+                                <Label
+                                    Grid.Column="2"
+                                    Text="{Binding PokemonId, StringFormat='#{0:D4}'}"
+                                    VerticalTextAlignment="Center"
+                                    TextColor="{AppThemeBinding Light=#5c403d, Dark=#c4a6a3}"
+                                    FontSize="14" />
+                            </Grid>
+                        </Border>
+                    </SwipeView>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+
+</ContentPage>

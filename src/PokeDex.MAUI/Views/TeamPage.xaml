@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="PokeDex.MAUI.Views.TeamPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:viewmodels="clr-namespace:PokeDex.MAUI.ViewModels"
+    xmlns:models="clr-namespace:PokeDex.MAUI.Models"
+    xmlns:converters="clr-namespace:PokeDex.MAUI.Converters"
+    x:Name="page"
+    x:DataType="viewmodels:TeamViewModel"
+    Title="Team">
+
+    <ContentPage.Resources>
+        <converters:TypeColorConverter x:Key="TypeColorConverter" />
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="Auto,Auto,Auto,*,Auto" Padding="16">
+
+        <ActivityIndicator
+            Grid.RowSpan="5"
+            HorizontalOptions="Center"
+            VerticalOptions="Center"
+            IsRunning="{Binding IsBusy}"
+            IsVisible="{Binding IsBusy}" />
+
+        <Label
+            Grid.Row="0"
+            Text="Your Team"
+            FontSize="22"
+            FontAttributes="Bold"
+            HorizontalTextAlignment="Center" />
+
+        <Label
+            Grid.Row="1"
+            Text="Tap a Pokémon to view details. Swipe right to remove."
+            FontSize="13"
+            TextColor="{AppThemeBinding Light=#5c403d, Dark=#c4a6a3}"
+            HorizontalTextAlignment="Center"
+            Margin="0,-4,0,12" />
+
+        <Label
+            Grid.Row="2"
+            Grid.RowSpan="2"
+            VerticalOptions="Center"
+            HorizontalOptions="Center"
+            FontSize="16"
+            TextColor="{AppThemeBinding Light=#5c403d, Dark=#c4a6a3}"
+            Text="No Pokémon in your team yet."
+            IsVisible="False"
+            x:Name="EmptyLabel" />
+
+        <CollectionView
+            Grid.Row="3"
+            ItemsSource="{Binding Slots}"
+            SelectionMode="None">
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:TeamSlot">
+                    <SwipeView Margin="0,0,0,8">
+                        <SwipeView.RightItems>
+                            <SwipeItems>
+                                <SwipeItem
+                                    Text="Remove"
+                                    BackgroundColor="Red"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:TeamViewModel}}, Path=RemoveFromTeamCommand}"
+                                    CommandParameter="{Binding .}" />
+                            </SwipeItems>
+                        </SwipeView.RightItems>
+
+                        <Border
+                            Padding="12"
+                            StrokeThickness="1"
+                            BackgroundColor="{AppThemeBinding Light=#f3f3f3, Dark=#1f1f1f}">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="12" />
+                            </Border.StrokeShape>
+
+                            <Grid ColumnDefinitions="80,*"
+                                  ColumnSpacing="12">
+
+                                <Border
+                                    Grid.Column="0"
+                                    Padding="4"
+                                    StrokeThickness="1"
+                                    BackgroundColor="{AppThemeBinding Light=#f3f3f3, Dark=#1f1f1f}"
+                                    HeightRequest="80"
+                                    WidthRequest="80">
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="8" />
+                                    </Border.StrokeShape>
+                                    <Grid>
+                                        <Image
+                                            Source="{Binding SpriteUrl}"
+                                            Aspect="AspectFit"
+                                            IsVisible="{Binding IsOccupied}" />
+                                        <Label
+                                            Text="{Binding Slot, StringFormat='#{0}'}"
+                                            FontSize="28"
+                                            TextColor="{AppThemeBinding Light=#906f6b, Dark=#906f6b}"
+                                            HorizontalTextAlignment="Center"
+                                            VerticalTextAlignment="Center"
+                                            IsVisible="{Binding IsEmpty}" />
+                                    </Grid>
+                                </Border>
+
+                                <VerticalStackLayout
+                                    Grid.Column="1"
+                                    VerticalOptions="Center"
+                                    Spacing="4">
+                                    <Label
+                                        Text="{Binding Name}"
+                                        FontSize="16"
+                                        FontAttributes="Bold"
+                                        TextTransform="Uppercase"
+                                        IsVisible="{Binding IsOccupied}" />
+                                    <Label
+                                        Text="Empty Slot"
+                                        FontSize="14"
+                                        TextColor="{AppThemeBinding Light=#906f6b, Dark=#906f6b}"
+                                        IsVisible="{Binding IsEmpty}" />
+                                    <FlexLayout
+                                        Wrap="Wrap"
+                                        AlignItems="Center"
+                                        IsVisible="{Binding IsOccupied}"
+                                        BindableLayout.ItemsSource="{Binding Types}">
+                                        <BindableLayout.ItemTemplate>
+                                            <DataTemplate x:DataType="x:String">
+                                                <Border
+                                                    Margin="0,0,4,2"
+                                                    Padding="7,2"
+                                                    StrokeThickness="0"
+                                                    BackgroundColor="{Binding ., Converter={StaticResource TypeColorConverter}}">
+                                                    <Border.StrokeShape>
+                                                        <RoundRectangle CornerRadius="8" />
+                                                    </Border.StrokeShape>
+                                                    <Label
+                                                        Text="{Binding .}"
+                                                        TextColor="White"
+                                                        FontSize="10"
+                                                        FontAttributes="Bold"
+                                                        TextTransform="Uppercase" />
+                                                </Border>
+                                            </DataTemplate>
+                                        </BindableLayout.ItemTemplate>
+                                    </FlexLayout>
+                                </VerticalStackLayout>
+
+
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:TeamViewModel}}, Path=OpenDetailCommand}"
+                                        CommandParameter="{Binding .}" />
+                                </Border.GestureRecognizers>
+
+                            </Grid>
+                        </Border>
+                    </SwipeView>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <VerticalStackLayout
+            Grid.Row="4"
+            Spacing="12"
+            Margin="0,12,0,0"
+            IsVisible="{Binding HasTeam}">
+
+            <Border Padding="14" StrokeThickness="1"
+                    BackgroundColor="{AppThemeBinding Light=#f9f9f9, Dark=#1a1c1c}">
+                <Border.StrokeShape><RoundRectangle CornerRadius="12" /></Border.StrokeShape>
+                <VerticalStackLayout Spacing="8">
+                    <Border Padding="10"
+                            BackgroundColor="Transparent">
+                        <Border.StrokeShape><RoundRectangle CornerRadius="8" /></Border.StrokeShape>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding Source={x:Reference page}, Path=BindingContext.ToggleWeakCommand}" />
+                        </Border.GestureRecognizers>
+                        <Label Text="Team Weaknesses"
+                               FontSize="15" FontAttributes="Bold"
+                               TextColor="{AppThemeBinding Light=#bd111a, Dark=#ffb4ab}" />
+                    </Border>
+                    <FlexLayout Wrap="Wrap" AlignItems="Center"
+                                IsVisible="{Binding IsWeakExpanded}"
+                                BindableLayout.ItemsSource="{Binding TeamWeaknesses}">
+                        <BindableLayout.ItemTemplate>
+                                        <DataTemplate x:DataType="x:String">
+                                            <Border Margin="0,0,4,4" Padding="8,2" StrokeThickness="0"
+                                                    BackgroundColor="{Binding ., Converter={StaticResource TypeColorConverter}}">
+                                                <Border.StrokeShape><RoundRectangle CornerRadius="8" /></Border.StrokeShape>
+                                                <Label Text="{Binding .}" TextColor="White" FontSize="11"
+                                                       FontAttributes="Bold" TextTransform="Uppercase" />
+                                            </Border>
+                                        </DataTemplate>
+                                    </BindableLayout.ItemTemplate>
+                                </FlexLayout>
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <Border Padding="14" StrokeThickness="1"
+                                BackgroundColor="{AppThemeBinding Light=#f9f9f9, Dark=#1a1c1c}">
+                            <Border.StrokeShape><RoundRectangle CornerRadius="12" /></Border.StrokeShape>
+                            <VerticalStackLayout Spacing="8">
+                                <Border Padding="10"
+                                        BackgroundColor="Transparent">
+                                    <Border.StrokeShape><RoundRectangle CornerRadius="8" /></Border.StrokeShape>
+                                    <Border.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding Source={x:Reference page}, Path=BindingContext.ToggleStrengthCommand}" />
+                                    </Border.GestureRecognizers>
+                                    <Label Text="Team Strengths"
+                                           FontSize="15" FontAttributes="Bold"
+                                           TextColor="{AppThemeBinding Light=#006c49, Dark=#4edea3}" />
+                                </Border>
+                                <FlexLayout Wrap="Wrap" AlignItems="Center"
+                                            IsVisible="{Binding IsStrengthExpanded}"
+                                            BindableLayout.ItemsSource="{Binding TeamStrengths}">
+                                    <BindableLayout.ItemTemplate>
+                                        <DataTemplate x:DataType="x:String">
+                                            <Border Margin="0,0,4,4" Padding="8,2" StrokeThickness="0"
+                                                    BackgroundColor="{Binding ., Converter={StaticResource TypeColorConverter}}">
+                                                <Border.StrokeShape><RoundRectangle CornerRadius="8" /></Border.StrokeShape>
+                                                <Label Text="{Binding .}" TextColor="White" FontSize="11"
+                                                       FontAttributes="Bold" TextTransform="Uppercase" />
+                                            </Border>
+                                        </DataTemplate>
+                                    </BindableLayout.ItemTemplate>
+                                </FlexLayout>
+                            </VerticalStackLayout>
+                        </Border>
+
+        </VerticalStackLayout>
+    </Grid>
+
+</ContentPage>

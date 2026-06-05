@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="PokeDex.MAUI.Views.QuizPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:viewmodels="clr-namespace:PokeDex.MAUI.ViewModels"
+    x:DataType="viewmodels:QuizViewModel"
+    Title="Quiz">
+
+    <Grid RowDefinitions="Auto,Auto,Auto,Auto,*" Padding="16">
+
+        <ActivityIndicator
+            Grid.RowSpan="5"
+            HorizontalOptions="Center"
+            VerticalOptions="Center"
+            IsRunning="{Binding IsBusy}"
+            IsVisible="{Binding IsBusy}" />
+
+        <HorizontalStackLayout
+            Grid.Row="0"
+            HorizontalOptions="Center"
+            Spacing="16"
+            Margin="0,0,0,16">
+            <Label Text="Streak:" FontSize="16" TextColor="{AppThemeBinding Light=#5c403d, Dark=#c4a6a3}" VerticalTextAlignment="Center" />
+            <Label Text="{Binding Streak}" FontSize="24" FontAttributes="Bold"
+                   TextColor="{AppThemeBinding Light=#EE8130, Dark=#FF9933}" VerticalTextAlignment="Center" />
+        </HorizontalStackLayout>
+
+        <Label
+            Grid.Row="1"
+            Text="Who's that Pokémon?"
+            FontSize="20"
+            FontAttributes="Bold"
+            HorizontalTextAlignment="Center"
+            Margin="0,0,0,16" />
+
+        <Border
+            Grid.Row="2"
+            HeightRequest="220"
+            WidthRequest="220"
+            HorizontalOptions="Center"
+            Padding="0"
+            StrokeThickness="1"
+            Margin="0,0,0,16"
+            BackgroundColor="White">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="16" />
+            </Border.StrokeShape>
+            <Image
+                x:Name="PokemonImage"
+                Source="{Binding SilhouetteSprite}"
+                Aspect="AspectFit"
+                Margin="8" />
+        </Border>
+
+        <VerticalStackLayout
+            Grid.Row="3"
+            Spacing="12"
+            Margin="0,0,0,16">
+
+            <HorizontalStackLayout
+                HorizontalOptions="Center"
+                Spacing="12">
+                <Label Text="Attempts left:" FontSize="14" TextColor="{AppThemeBinding Light=#5c403d, Dark=#c4a6a3}" VerticalTextAlignment="Center" />
+                <Label Text="{Binding AttemptsLeft}" FontSize="18" FontAttributes="Bold"
+                       TextColor="{AppThemeBinding Light=#ba1a1a, Dark=#ffb4ab}" VerticalTextAlignment="Center" />
+            </HorizontalStackLayout>
+
+            <Border Padding="4" StrokeThickness="1"
+                    BackgroundColor="{AppThemeBinding Light=#f3f3f3, Dark=#1f1f1f}">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="8" />
+                </Border.StrokeShape>
+                <Entry
+                    Text="{Binding GuessText}"
+                    Placeholder="Type the Pokémon name..."
+                    FontSize="16"
+                    ReturnType="Done"
+                    ReturnCommand="{Binding GuessCommand}"
+                    ClearButtonVisibility="WhileEditing" />
+            </Border>
+
+            <Label
+                Text="{Binding ErrorMessage}"
+                TextColor="{AppThemeBinding Light=#ba1a1a, Dark=#ffb4ab}"
+                HorizontalTextAlignment="Center"
+                IsVisible="{Binding HasError}" />
+        </VerticalStackLayout>
+
+        <HorizontalStackLayout
+            Grid.Row="4"
+            HorizontalOptions="Center"
+            Spacing="16">
+            <Button
+                Text="Guess"
+                Command="{Binding GuessCommand}"
+                BackgroundColor="{AppThemeBinding Light=#7AC74C, Dark=#5A9E3A}"
+                TextColor="White"
+                FontAttributes="Bold"
+                WidthRequest="120" />
+            <Button
+                Text="Skip"
+                Command="{Binding SkipCommand}"
+                BackgroundColor="{AppThemeBinding Light=#e8e8e8, Dark=#2d2d2d}"
+                TextColor="{AppThemeBinding Light=#1a1c1c, Dark=#f1f1f1}"
+                WidthRequest="120" />
+        </HorizontalStackLayout>
+    </Grid>
+
+</ContentPage>

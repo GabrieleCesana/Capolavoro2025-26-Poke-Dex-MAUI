@@ -1,0 +1,557 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="PokeDex.MAUI.Views.DetailPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:viewmodels="clr-namespace:PokeDex.MAUI.ViewModels"
+    xmlns:models="clr-namespace:PokeDex.MAUI.Models"
+    xmlns:converters="clr-namespace:PokeDex.MAUI.Converters"
+    x:DataType="viewmodels:DetailViewModel"
+    Title="{Binding Pokemon.Name}">
+
+    <ContentPage.Resources>
+        <converters:TypeColorConverter x:Key="TypeColorConverter" />
+        <converters:StatProgressConverter x:Key="StatProgressConverter" />
+        <converters:FavoriteStarConverter x:Key="FavoriteStarConverter" />
+        <converters:TeamButtonTextConverter x:Key="TeamButtonTextConverter" />
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="Auto,*" Padding="16">
+
+        <ActivityIndicator
+            Grid.RowSpan="2"
+            HorizontalOptions="Center"
+            VerticalOptions="Center"
+            IsRunning="{Binding IsBusy}"
+            IsVisible="{Binding IsBusy}" />
+
+        <VerticalStackLayout
+            Grid.RowSpan="2"
+            VerticalOptions="Center"
+            HorizontalOptions="Center"
+            Spacing="12"
+            IsVisible="{Binding HasError}">
+            <Label
+                Text="{Binding ErrorMessage}"
+                TextColor="{AppThemeBinding Light=#ba1a1a, Dark=#ffb4ab}"
+                HorizontalTextAlignment="Center" />
+            <Button
+                Command="{Binding LoadCommand}"
+                Text="Retry"
+                HorizontalOptions="Center" />
+        </VerticalStackLayout>
+
+        <ScrollView
+            Grid.RowSpan="2"
+            IsVisible="{Binding HasData}">
+
+            <VerticalStackLayout Spacing="16">
+
+                <Border
+                    Padding="16"
+                    StrokeThickness="1"
+                    BackgroundColor="{AppThemeBinding Light=#f3f3f3, Dark=#1f1f1f}">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="12" />
+                    </Border.StrokeShape>
+                    <VerticalStackLayout Spacing="8">
+                        <Image
+                            Source="{Binding DisplaySpriteUrl}"
+                            HeightRequest="200"
+                            Aspect="AspectFit">
+                            <Image.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding ToggleShinyCommand}" />
+                            </Image.GestureRecognizers>
+                        </Image>
+                        <HorizontalStackLayout
+                            HorizontalOptions="Center"
+                            Spacing="4">
+                            <Label
+                                Text="{Binding Pokemon.Name}"
+                                FontSize="24"
+                                FontAttributes="Bold"
+                                TextTransform="Uppercase" />
+                            <Label
+                                Text="&#x2728;"
+                                FontSize="18"
+                                IsVisible="{Binding IsShiny}"
+                                VerticalTextAlignment="Center" />
+                        </HorizontalStackLayout>
+                        <Label
+                            Text="{Binding Pokemon.Id, StringFormat='#{0:D4}'}"
+                            FontSize="16"
+                            TextColor="{AppThemeBinding Light=#5c403d, Dark=#c4a6a3}"
+                            HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
+
+                    <FlexLayout
+                        Grid.Column="0"
+                        Wrap="Wrap"
+                        AlignItems="Center"
+                        BindableLayout.ItemsSource="{Binding Pokemon.Types}">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="x:String">
+                                <Border
+                                    Margin="0,0,8,0"
+                                    Padding="12,6"
+                                    StrokeThickness="0"
+                                    BackgroundColor="{Binding ., Converter={StaticResource TypeColorConverter}}">
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="16" />
+                                    </Border.StrokeShape>
+                                    <Label
+                                        Text="{Binding .}"
+                                        TextColor="White"
+                                        FontAttributes="Bold"
+                                        TextTransform="Uppercase"
+                                        FontSize="14" />
+                                </Border>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </FlexLayout>
+
+                    <HorizontalStackLayout
+                        Grid.Column="1"
+                        Spacing="8"
+                        VerticalOptions="Center"
+                        HorizontalOptions="Center">
+
+                        <Button
+                            Text="{Binding IsInTeam, Converter={StaticResource TeamButtonTextConverter}}"
+                            FontSize="11"
+                            Padding="6,3"
+                            BackgroundColor="{AppThemeBinding Light=#e8e8e8, Dark=#2d2d2d}"
+                            TextColor="{AppThemeBinding Light=#1a1c1c, Dark=#f1f1f1}"
+                            Command="{Binding ToggleTeamCommand}"
+                            VerticalOptions="Center" />
+
+                        <Label
+                            Text="{Binding IsFavorite, Converter={StaticResource FavoriteStarConverter}}"
+                            FontSize="36"
+                            VerticalOptions="Center"
+                            TextColor="{AppThemeBinding Light=#F5C518, Dark=#FFD700}">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding ToggleFavoriteCommand}" />
+                            </Label.GestureRecognizers>
+                        </Label>
+
+                    </HorizontalStackLayout>
+
+                </Grid>
+
+                <Label
+                    Text="{Binding Pokemon.Description}"
+                    FontSize="16"
+                    TextColor="{AppThemeBinding Light=#5c403d, Dark=#c4a6a3}"
+                    FontFamily="Century Gothic"
+                    HorizontalTextAlignment="Center"
+                    Margin="0,4,0,0" />
+
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                    <Border
+                        Grid.Column="0"
+                        Padding="12"
+                        StrokeThickness="1"
+                        BackgroundColor="{AppThemeBinding Light=#f3f3f3, Dark=#1f1f1f}">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="8" />
+                        </Border.StrokeShape>
+                        <VerticalStackLayout HorizontalOptions="Center" Spacing="4">
+                            <Label Text="Weight" FontSize="12" TextColor="{AppThemeBinding Light=#5c403d, Dark=#c4a6a3}"
+                                   HorizontalTextAlignment="Center" />
+                            <Label Text="{Binding Pokemon.WeightKg, StringFormat='{0:F1} kg'}"
+                                   FontSize="18" FontAttributes="Bold"
+                                   HorizontalTextAlignment="Center" />
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border
+                        Grid.Column="1"
+                        Padding="12"
+                        StrokeThickness="1"
+                        BackgroundColor="{AppThemeBinding Light=#f3f3f3, Dark=#1f1f1f}">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="8" />
+                        </Border.StrokeShape>
+                        <VerticalStackLayout HorizontalOptions="Center" Spacing="4">
+                            <Label Text="Height" FontSize="12" TextColor="{AppThemeBinding Light=#5c403d, Dark=#c4a6a3}"
+                                   HorizontalTextAlignment="Center" />
+                            <Label Text="{Binding Pokemon.HeightM, StringFormat='{0:F1} m'}"
+                                   FontSize="18" FontAttributes="Bold"
+                                   HorizontalTextAlignment="Center" />
+                        </VerticalStackLayout>
+                    </Border>
+                </Grid>
+
+                <Border
+                    Padding="16"
+                    StrokeThickness="1"
+                    BackgroundColor="{AppThemeBinding Light=#f3f3f3, Dark=#1f1f1f}">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="12" />
+                    </Border.StrokeShape>
+                    <VerticalStackLayout Spacing="12">
+                        <Label Text="Base Stats" FontSize="18" FontAttributes="Bold" />
+                        <CollectionView ItemsSource="{Binding Pokemon.Stats}"
+                                        SelectionMode="None">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate x:DataType="models:StatDto">
+                                    <VerticalStackLayout Margin="0,0,0,8" Spacing="4">
+                                        <Grid ColumnDefinitions="80,*,48">
+                                            <Label
+                                                Grid.Column="0"
+                                                Text="{Binding AbbreviatedName, Mode=OneWay}"
+                                                FontSize="14"
+                                                TextTransform="Uppercase"
+                                                VerticalTextAlignment="Center" />
+                                            <ProgressBar
+                                                Grid.Column="1"
+                                                Progress="{Binding BaseValue, Converter={StaticResource StatProgressConverter}}"
+                                                VerticalOptions="Center" />
+                                            <Label
+                                                Grid.Column="2"
+                                                Text="{Binding BaseValue}"
+                                                FontSize="14"
+                                                FontAttributes="Bold"
+                                                VerticalTextAlignment="Center"
+                                                HorizontalTextAlignment="End" />
+                                        </Grid>
+                                    </VerticalStackLayout>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border
+                    Padding="8"
+                    StrokeThickness="1"
+                    BackgroundColor="{AppThemeBinding Light=#f3f3f3, Dark=#1f1f1f}">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="12" />
+                    </Border.StrokeShape>
+                    <GraphicsView
+                        Drawable="{Binding StatRadar}"
+                        HeightRequest="240"
+                        HorizontalOptions="Fill" />
+                </Border>
+
+                <Border
+                    Padding="16"
+                    StrokeThickness="1"
+                    BackgroundColor="{AppThemeBinding Light=#f3f3f3, Dark=#1f1f1f}">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="12" />
+                    </Border.StrokeShape>
+                    <VerticalStackLayout Spacing="16">
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Weak Against" FontSize="16" FontAttributes="Bold" TextColor="#CC0000" />
+                            <FlexLayout
+                                Wrap="Wrap"
+                                AlignItems="Center"
+                                BindableLayout.ItemsSource="{Binding Weaknesses}">
+                                <BindableLayout.ItemTemplate>
+                                    <DataTemplate x:DataType="x:String">
+                                        <Border
+                                            Margin="0,0,6,6"
+                                            Padding="10,4"
+                                            StrokeThickness="0"
+                                            BackgroundColor="{Binding ., Converter={StaticResource TypeColorConverter}}">
+                                            <Border.StrokeShape>
+                                                <RoundRectangle CornerRadius="12" />
+                                            </Border.StrokeShape>
+                                            <Label
+                                                Text="{Binding .}"
+                                                TextColor="White"
+                                                FontSize="12"
+                                                FontAttributes="Bold"
+                                                TextTransform="Uppercase" />
+                                        </Border>
+                                    </DataTemplate>
+                                </BindableLayout.ItemTemplate>
+                            </FlexLayout>
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Resistant To" FontSize="16" FontAttributes="Bold" TextColor="#339933" />
+                            <FlexLayout
+                                Wrap="Wrap"
+                                AlignItems="Center"
+                                BindableLayout.ItemsSource="{Binding Resistances}">
+                                <BindableLayout.ItemTemplate>
+                                    <DataTemplate x:DataType="x:String">
+                                        <Border
+                                            Margin="0,0,6,6"
+                                            Padding="10,4"
+                                            StrokeThickness="0"
+                                            BackgroundColor="{Binding ., Converter={StaticResource TypeColorConverter}}">
+                                            <Border.StrokeShape>
+                                                <RoundRectangle CornerRadius="12" />
+                                            </Border.StrokeShape>
+                                            <Label
+                                                Text="{Binding .}"
+                                                TextColor="White"
+                                                FontSize="12"
+                                                FontAttributes="Bold"
+                                                TextTransform="Uppercase" />
+                                        </Border>
+                                    </DataTemplate>
+                                </BindableLayout.ItemTemplate>
+                            </FlexLayout>
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border
+                    Padding="16"
+                    StrokeThickness="1"
+                    BackgroundColor="{AppThemeBinding Light=#f3f3f3, Dark=#1f1f1f}">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="12" />
+                    </Border.StrokeShape>
+                    <VerticalStackLayout Spacing="12">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label
+                                Grid.Column="0"
+                                Text="Abilities"
+                                FontSize="18"
+                                FontAttributes="Bold"
+                                VerticalTextAlignment="Center" />
+                            <Label
+                                Grid.Column="1"
+                                Text="{Binding Pokemon.AbilitySlots.Count, StringFormat='{0}'}"
+                                FontSize="16"
+                                TextColor="{AppThemeBinding Light=#5c403d, Dark=#c4a6a3}"
+                                VerticalTextAlignment="Center" />
+                        </Grid>
+
+                        <Button
+                            Text="Show Abilities"
+                            Command="{Binding ToggleAbilitiesCommand}"
+                            BackgroundColor="{AppThemeBinding Light=#e8e8e8, Dark=#2d2d2d}"
+                            TextColor="{AppThemeBinding Light=#1a1c1c, Dark=#f1f1f1}"
+                            HorizontalOptions="Center" />
+
+                        <ActivityIndicator
+                            IsRunning="{Binding IsAbilitiesLoading}"
+                            IsVisible="{Binding IsAbilitiesLoading}"
+                            HeightRequest="32" />
+
+                        <VerticalStackLayout
+                            IsVisible="{Binding IsAbilitiesExpanded}"
+                            Spacing="8"
+                            BindableLayout.ItemsSource="{Binding Abilities}">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="models:AbilityDto">
+                                    <Border
+                                        Padding="10"
+                                        StrokeThickness="1"
+                                        BackgroundColor="{AppThemeBinding Light=#eeeeee, Dark=#252525}">
+                                        <Border.StrokeShape>
+                                            <RoundRectangle CornerRadius="8" />
+                                        </Border.StrokeShape>
+                                        <VerticalStackLayout Spacing="6">
+                                            <HorizontalStackLayout Spacing="8">
+                                                <Label
+                                                    Text="{Binding Name}"
+                                                    FontSize="14"
+                                                    FontAttributes="Bold"
+                                                    VerticalTextAlignment="Center"
+                                                    LineBreakMode="TailTruncation" />
+                                                <Border
+                                                    Padding="8,2"
+                                                    StrokeThickness="0"
+                                                    BackgroundColor="#EE8130"
+                                                    IsVisible="{Binding IsHidden}">
+                                                    <Border.StrokeShape>
+                                                        <RoundRectangle CornerRadius="8" />
+                                                    </Border.StrokeShape>
+                                                    <Label
+                                                        Text="Hidden"
+                                                        TextColor="White"
+                                                        FontSize="11"
+                                                        FontAttributes="Bold" />
+                                                </Border>
+                                            </HorizontalStackLayout>
+                                            <Label
+                                                Text="{Binding Description}"
+                                                FontSize="14"
+                                                FontFamily="Century Gothic"
+                                                TextColor="{AppThemeBinding Light=#5c403d, Dark=#c4a6a3}"
+                                                MaxLines="3"
+                                                LineBreakMode="TailTruncation" />
+                                        </VerticalStackLayout>
+                                    </Border>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border
+                    Padding="16"
+                    StrokeThickness="1"
+                    BackgroundColor="{AppThemeBinding Light=#f3f3f3, Dark=#1f1f1f}"
+                    IsVisible="{Binding HasEvolutions}">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="12" />
+                    </Border.StrokeShape>
+                    <VerticalStackLayout Spacing="12">
+                        <HorizontalStackLayout Spacing="4">
+                            <Label Text="Evolution Chain" FontSize="18" FontAttributes="Bold" />
+                            <Label
+                                Text="&#x2728;"
+                                FontSize="16"
+                                IsVisible="{Binding IsShiny}"
+                                VerticalTextAlignment="Center" />
+                        </HorizontalStackLayout>
+                        <HorizontalStackLayout
+                            Spacing="16"
+                            HorizontalOptions="Center"
+                            BindableLayout.ItemsSource="{Binding Evolutions}">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="models:EvolutionStageDto">
+                                    <VerticalStackLayout
+                                        HorizontalOptions="Center"
+                                        Spacing="4"
+                                        WidthRequest="100">
+                                        <Border
+                                            Padding="0"
+                                            StrokeThickness="1"
+                                            BackgroundColor="{AppThemeBinding Light=White, Dark=#2A2A2A}"
+                                            HeightRequest="96"
+                                            WidthRequest="96">
+                                            <Border.StrokeShape>
+                                                <RoundRectangle CornerRadius="12" />
+                                            </Border.StrokeShape>
+                                            <Image
+                                                Source="{Binding DisplaySpriteUrl}"
+                                                Aspect="AspectFit"
+                                                Margin="4" />
+                                        </Border>
+                                        <Label
+                                            Text="{Binding Name}"
+                                            FontSize="12"
+                                            FontAttributes="Bold"
+                                            HorizontalTextAlignment="Center"
+                                            TextTransform="Uppercase"
+                                            LineBreakMode="TailTruncation" />
+                                        <Label
+                                            Text="{Binding Id, StringFormat='#{0:D4}'}"
+                                            FontSize="11"
+                                            TextColor="{AppThemeBinding Light=#5c403d, Dark=#c4a6a3}"
+                                            HorizontalTextAlignment="Center" />
+                                    </VerticalStackLayout>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </HorizontalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border
+                    Padding="16"
+                    StrokeThickness="1"
+                    BackgroundColor="{AppThemeBinding Light=#f3f3f3, Dark=#1f1f1f}">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="12" />
+                    </Border.StrokeShape>
+                    <VerticalStackLayout Spacing="12">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label
+                                Grid.Column="0"
+                                Text="Moves"
+                                FontSize="18"
+                                FontAttributes="Bold"
+                                VerticalTextAlignment="Center" />
+                            <Label
+                                Grid.Column="1"
+                                Text="{Binding Pokemon.MoveIds.Count, StringFormat='{0}'}"
+                                FontSize="16"
+                                TextColor="{AppThemeBinding Light=#5c403d, Dark=#c4a6a3}"
+                                VerticalTextAlignment="Center" />
+                        </Grid>
+
+                        <Button
+                            Text="Show Moves"
+                            Command="{Binding ToggleMovesCommand}"
+                            BackgroundColor="{AppThemeBinding Light=#e8e8e8, Dark=#2d2d2d}"
+                            TextColor="{AppThemeBinding Light=#1a1c1c, Dark=#f1f1f1}"
+                            HorizontalOptions="Center" />
+
+                        <ActivityIndicator
+                            IsRunning="{Binding IsMovesLoading}"
+                            IsVisible="{Binding IsMovesLoading}"
+                            HeightRequest="32" />
+
+                        <VerticalStackLayout
+                            IsVisible="{Binding IsMovesExpanded}"
+                            Spacing="8"
+                            BindableLayout.ItemsSource="{Binding Moves}">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="models:PokemonMoveDto">
+                                    <Border
+                                        Padding="10"
+                                        StrokeThickness="1"
+                                        BackgroundColor="{AppThemeBinding Light=#eeeeee, Dark=#252525}">
+                                        <Border.StrokeShape>
+                                            <RoundRectangle CornerRadius="8" />
+                                        </Border.StrokeShape>
+                                        <VerticalStackLayout Spacing="6">
+                                            <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="8">
+                                                <Border
+                                                    Grid.Column="0"
+                                                    Padding="8,2"
+                                                    StrokeThickness="0"
+                                                    BackgroundColor="{Binding Type, Converter={StaticResource TypeColorConverter}}">
+                                                    <Border.StrokeShape>
+                                                        <RoundRectangle CornerRadius="8" />
+                                                    </Border.StrokeShape>
+                                                    <Label
+                                                        Text="{Binding Type}"
+                                                        TextColor="White"
+                                                        FontSize="11"
+                                                        FontAttributes="Bold"
+                                                        TextTransform="Uppercase" />
+                                                </Border>
+                                                <Label
+                                                    Grid.Column="1"
+                                                Text="{Binding Name}"
+                                                    FontSize="14"
+                                                    FontAttributes="Bold"
+                                                    VerticalTextAlignment="Center"
+                                                    LineBreakMode="TailTruncation" />
+                                                <Label
+                                                    Grid.Column="2"
+                                                    Text="{Binding PpDisplay, StringFormat='PP {0}'}"
+                                                    FontSize="12"
+                                                    TextColor="{AppThemeBinding Light=#5c403d, Dark=#c4a6a3}"
+                                                    VerticalTextAlignment="Center" />
+                                                <Label
+                                                    Grid.Column="3"
+                                                    Text="{Binding PowerDisplay}"
+                                                    FontSize="12"
+                                                    FontAttributes="Bold"
+                                                    TextColor="{AppThemeBinding Light=#ba1a1a, Dark=#ffb4ab}"
+                                                    VerticalTextAlignment="Center" />
+                                            </Grid>
+                                            <Label
+                                                Text="{Binding Description}"
+                                                FontSize="12"
+                                                FontFamily="Century Gothic"
+                                                TextColor="{AppThemeBinding Light=#5c403d, Dark=#c4a6a3}"
+                                                MaxLines="2"
+                                                LineBreakMode="TailTruncation" />
+                                        </VerticalStackLayout>
+                                    </Border>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+
+</ContentPage>

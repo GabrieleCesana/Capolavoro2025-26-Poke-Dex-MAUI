@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="PokeDex.MAUI.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:PokeDex.MAUI.Views"
+    Title="PokéDex MAUI">
+
+    <Shell.TitleView>
+        <Image
+            Source="fontpokedex"
+            Aspect="AspectFit"
+            HeightRequest="44"
+            HorizontalOptions="Start"
+            VerticalOptions="Center" />
+    </Shell.TitleView>
+
+    <Shell.ToolbarItems>
+        <ToolbarItem
+            x:Name="SettingsButton"
+            Text="&#x2699;&#xFE0F;"
+            Clicked="OnSettingsClicked"
+            Order="Primary" />
+    </Shell.ToolbarItems>
+
+    <TabBar>
+        <Tab Title="PokéDex" Icon="icon_pokedex">
+            <ShellContent
+                ContentTemplate="{DataTemplate views:PokedexPage}"
+                Route="pokedex" />
+        </Tab>
+        <Tab Title="Team" Icon="icon_team">
+            <ShellContent
+                ContentTemplate="{DataTemplate views:TeamPage}"
+                Route="team" />
+        </Tab>
+        <Tab Title="Favorites" Icon="icon_favorites">
+            <ShellContent
+                ContentTemplate="{DataTemplate views:FavoritesPage}"
+                Route="favorites" />
+        </Tab>
+        <Tab Title="Quiz" Icon="icon_quiz">
+            <ShellContent
+                ContentTemplate="{DataTemplate views:QuizPage}"
+                Route="quiz" />
+        </Tab>
+    </TabBar>
+
+</Shell>

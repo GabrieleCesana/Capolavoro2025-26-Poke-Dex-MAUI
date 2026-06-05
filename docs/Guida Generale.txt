@@ -1,0 +1,54 @@
+Idea generale
+PokeDex MAUI è una enciclopedia Pokémon completa con elenchi paginati, statistiche dettagliate, tipi, abilità e funzionalità di preferiti.
+È un progetto molto popolare tra gli studenti per il suo dominio coinvolgente e la ricchezza dei dati disponibili.
+
+Funzionalità minime
+Elenco dei Pokémon con caricamento progressivo (paginazione o infinite scroll).
+Ricerca per nome.
+Schermata di dettaglio con immagine (sprite), tipo, peso, altezza e statistiche base.
+Salvataggio dei Pokémon preferiti in locale.
+Navigazione fluida tra lista e dettaglio.
+
+Funzionalità avanzate
+Filtri per tipo (Fuoco, Acqua, Erba, ecc.) o per generazione.
+Grafico radar per le statistiche base del Pokémon (HP, Attack, Defense, ecc.).
+Costruzione di un “Team” personale (6 Pokémon) con persistenza SQLite.
+Visualizzazione delle evoluzioni del Pokémon selezionato.
+Confronto tra due Pokémon selezionati.
+
+API suggerite
+PokeAPI (https://pokeapi.co/)
+
+Endpoint principali:
+
+Endpoint	Scopo	Esempio
+GET /api/v2/pokemon?limit=20&offset=0	Lista paginata	Primi 20 Pokémon
+GET /api/v2/pokemon/{id o nome}	Dettaglio Pokémon	/api/v2/pokemon/pikachu
+GET /api/v2/type/{id}	Pokémon per tipo	/api/v2/type/fire
+GET /api/v2/pokemon-species/{id}	Info specie ed evoluzioni	/api/v2/pokemon-species/25
+
+Schermate suggerite
+Schermata	Scopo	Componenti MAUI
+PokeDex (lista)	Elenco Pokémon con sprite e nome	CollectionView, Image, InfiniteScroll
+Detail	Dettaglio con stats, tipo, abilità	ScrollView, Grid, ProgressBar
+Search	Ricerca per nome	SearchBar, CollectionView
+Favorites	Pokémon preferiti salvati	CollectionView, SwipeView
+Team (opzionale)	Team di 6 Pokémon	CollectionView con max 6 elementi
+
+Competenze esercitate
+Paginazione (caricamento progressivo con offset e limit).
+Gestione di JSON complesso con array annidati.
+Immagini remote con caching.
+SQLite per preferiti e team.
+Binding avanzato (ProgressBar per le statistiche, colori per tipo).
+
+Il progetto adotta un modello di sviluppo basato su tre tipi di branch:.
+
+main
+È il branch destinato esclusivamente alle versioni stabili, identificate da un numero di release, ad esempio 1.2.0.
+
+develop
+È il ramo principale di sviluppo e contiene le versioni “live” del progetto, cioè quelle con le funzionalità già consolidate.
+
+feature branch
+Sono i branch dedicati allo sviluppo delle singole funzionalità e raccolgono i commit effettuati durante le varie iterazioni del processo di sviluppo. 
